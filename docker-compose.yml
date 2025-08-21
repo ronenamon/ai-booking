@@ -1,0 +1,28 @@
+version: "3.9"
+services:
+  mongo:
+    image: mongo:7
+    container_name: booking-mongo
+    restart: unless-stopped
+    ports: ["27017:27017"]
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: booking
+
+  redis:
+    image: redis:7
+    container_name: booking-redis
+    restart: unless-stopped
+    ports: ["6379:6379"]
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: booking-mailpit
+    restart: unless-stopped
+    ports:
+      - "8025:8025" # UI
+      - "1025:1025" # SMTP
+
+volumes:
+  mongo_data:
